@@ -1,0 +1,20 @@
+{
+  "name": "Gain Fitness Ekarool",
+  "short_name": "Gain Fitness",
+  "description": "Workout plans, gym updates and registration for Gain Fitness, Ekarool.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#070707",
+  "theme_color": "#070707",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Today's Workout", "url": "./workout.html", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Register", "url": "./index.html#register", "icons": [{ "src": "assets/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Workout Plan — Gain Fitness Ekarool</title>
+  <meta name="description" content="Science-based Monday to Saturday Push / Pull / Legs workout split with YouTube tutorials for every exercise.">
+  <meta name="theme-color" content="#070707">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow reveal">Weekly Program</span>
+    <h1 class="h-display reveal d1">SCIENCE-BASED<br><span class="hl">WORKOUT SPLIT</span></h1>
+    <p class="lead reveal d2">A Monday–Saturday <b>Push / Pull / Legs</b> program. Every muscle is trained twice a week with enough volume to grow, and Sunday is for recovery. Each exercise has a description and a YouTube tutorial so you can learn the right technique.</p>
+    <div class="coach-note reveal d3"><i>💬</i><div><b>Have any doubt?</b> You can contact the coach anytime — <b>Sai Karthik</b> or <b>Vishnu Prasad</b> will check your form, adjust weights and change exercises if you have pain or an injury.</div></div>
+
+    <div class="science-grid">
+      <div class="sci reveal d1"><b>2× / WEEK</b><h4>Train each muscle twice</h4><p>Hitting a muscle at least twice a week gives better growth than once a week when total work is similar.</p><cite>Schoenfeld, Ogborn &amp; Krieger, Sports Medicine 2016</cite></div>
+      <div class="sci reveal d2"><b>10–20 SETS</b><h4>Weekly sets per muscle</h4><p>More weekly hard sets lead to more growth, up to a point. Beginners start near 10; experienced lifters build toward 20.</p><cite>Schoenfeld, Ogborn &amp; Krieger, J Sports Sci 2017</cite></div>
+      <div class="sci reveal d3"><b>6–30 REPS</b><h4>Effort matters most</h4><p>Muscle grows across a wide rep range when sets end close to failure. Heavy sets build the most strength.</p><cite>Schoenfeld et al., J Strength Cond Res 2017</cite></div>
+      <div class="sci reveal d4"><b>2–3 MIN</b><h4>Rest on big lifts</h4><p>Longer rest on compound lifts keeps performance high, so you do more total work and grow more.</p><cite>Schoenfeld et al., J Strength Cond Res 2016</cite></div>
+    </div>
+  </div>
+</section>
+
+<nav class="day-tabs" aria-label="Workout days"><div class="container" id="dayTabs"></div></nav>
+
+<main class="container" id="days"></main>
+
+<section class="section">
+  <div class="container">
+    <div class="rest-card reveal">
+      <span class="eyebrow">Sunday</span>
+      <h2 class="h-display" style="font-size:clamp(40px,8vw,64px)">REST &amp; <span class="hl">RECOVER</span></h2>
+      <p class="lead">Muscles grow when you recover, not only when you train. Take a full rest day or do a light 20–30 minute walk and some stretching. Sleep 7–9 hours every night.</p>
+    </div>
+    <div class="tips">
+      <div class="sci reveal d1"><b>PROGRESS</b><h4>Progressive overload</h4><p>When you reach the top of the rep range for all sets with good form, add a little weight (1–2.5 kg) next time.</p></div>
+      <div class="sci reveal d2"><b>1–3 RIR</b><h4>Train close to failure</h4><p>Finish most sets with 1–3 reps left in the tank. Keep form strict — no ego lifting.</p></div>
+      <div class="sci reveal d3"><b>1.6 G/KG</b><h4>Eat enough protein</h4><p>About 1.6 g of protein per kg of bodyweight per day supports muscle gain with training.</p><cite>Morton et al., Br J Sports Med 2018</cite></div>
+    </div>
+    <div class="coach-note reveal" style="margin-top:24px"><i>⚠️</i><div>Always warm up for 5–10 minutes and do 1–2 lighter warm-up sets before your first heavy exercise. If anything hurts (sharp pain, not normal muscle burn), stop and contact the coach. Beginners: use the lower number of sets for the first 4–6 weeks.</div></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/logo.jpg" alt=""><span>GAIN FITNESS<small>EKAROOL</small></span></a>
+        <p style="margin-top:14px;max-width:340px">Any doubt about your training? Contact your coach anytime at the gym.</p>
+        <button class="btn btn-primary btn-sm install-btn" type="button">Install the Gain Fitness App</button>
+      </div>
+      <div><h6>Explore</h6><a href="index.html#about">About</a><a href="index.html#team">Our Team</a><a href="index.html#gallery">Gallery</a><a href="index.html#register">Register</a></div>
+      <div><h6>Visit</h6><p style="margin:0">Gain Fitness<br>Ekarool, Kerala</p></div>
+    </div>
+    <div class="copy"><span>© <span id="year"></span> Gain Fitness Ekarool.</span><span>Tutorial links open YouTube search results for each exercise.</span></div>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script>
+const yt = (q) => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q + ' proper form tutorial');
+const PLAN = [
+  { day: 'Monday', short: 'MON', name: 'Push', accent: 'A', focus: 'Chest · Shoulders · Triceps', time: '60–75 min',
+    desc: 'Heavier push day. Start with the big pressing movement while you are fresh, then move to lighter exercises for shoulders and triceps.',
+    ex: [
+      ['Barbell Bench Press', 'Chest, front delts, triceps', '4', '6–8', '2–3 min', 'Feet flat, shoulder blades squeezed together. Lower the bar to mid-chest with control and press up. Use a spotter for heavy sets.'],
+      ['Seated Dumbbell Shoulder Press', 'Shoulders, triceps', '3', '8–10', '2 min', 'Sit tall with your back on the bench. Press dumbbells overhead without locking hard, lower to ear level.'],
+      ['Incline Dumbbell Press', 'Upper chest', '3', '8–12', '2 min', 'Bench at 30°. Lower the dumbbells to the sides of your chest with a deep stretch, then press together.'],
+      ['Cable Lateral Raise', 'Side delts', '3', '12–15', '60–90 s', 'Lead with your elbow, raise to shoulder height, lower slowly. Keep the weight light and the tension constant.'],
+      ['Cable Triceps Pushdown', 'Triceps', '3', '10–12', '60–90 s', 'Elbows pinned at your sides. Push down until arms are straight, squeeze, then return slowly.'],
+      ['Overhead Triceps Extension', 'Triceps (long head)', '2', '12–15', '60–90 s', 'Use a cable or dumbbell. Stretch the triceps behind your head, then extend fully.'],
+    ] },
+  { day: 'Tuesday', short: 'TUE', name: 'Pull', accent: 'A', focus: 'Back · Rear Delts · Biceps', time: '60–75 min',
+    desc: 'Heavier pull day. Builds back width and thickness with a vertical pull and a horizontal row, then finishes rear delts and biceps.',
+    ex: [
+      ['Pull-Ups / Lat Pulldown', 'Lats, biceps', '4', '6–10', '2–3 min', 'Pull your chest toward the bar, drive elbows down to your sides. Use the pulldown machine or assisted pull-ups if needed.'],
+      ['Barbell Row', 'Mid back, lats', '3', '6–8', '2–3 min', 'Hinge forward with a flat back. Pull the bar to your lower ribs and squeeze your shoulder blades.'],
+      ['Seated Cable Row', 'Mid back, rhomboids', '3', '10–12', '2 min', 'Chest up, pull the handle to your stomach, pause, then let your shoulders stretch forward under control.'],
+      ['Face Pull', 'Rear delts, upper back', '3', '12–15', '60–90 s', 'Rope at face height. Pull toward your forehead with elbows high and rotate your hands back.'],
+      ['Barbell / EZ-Bar Curl', 'Biceps', '3', '8–12', '60–90 s', 'Elbows still at your sides. Curl up without swinging, lower slowly for 2–3 seconds.'],
+      ['Hammer Curl', 'Brachialis, forearms', '2', '10–12', '60–90 s', 'Neutral grip (thumbs up). Curl with control, keep wrists straight.'],
+    ] },
+  { day: 'Wednesday', short: 'WED', name: 'Legs', accent: 'A', focus: 'Quads · Hamstrings · Glutes · Calves', time: '70–80 min',
+    desc: 'Squat-focused leg day. Squats build the quads and glutes; Romanian deadlifts load the hamstrings in a stretch, which is great for growth.',
+    ex: [
+      ['Barbell Back Squat', 'Quads, glutes', '4', '6–8', '3 min', 'Brace your core, sit down between your hips, knees track over toes. Go as deep as you can with a neutral back.'],
+      ['Romanian Deadlift', 'Hamstrings, glutes', '3', '8–10', '2–3 min', 'Soft knees, push your hips back and slide the bar down your thighs until you feel a deep hamstring stretch.'],
+      ['Leg Press', 'Quads, glutes', '3', '10–12', '2 min', 'Feet shoulder-width. Lower until knees are near 90° without your lower back lifting off the pad.'],
+      ['Lying / Seated Leg Curl', 'Hamstrings', '3', '10–12', '90 s', 'Curl fully, squeeze, then lower slowly. Keep hips pressed into the pad.'],
+      ['Standing Calf Raise', 'Calves', '4', '10–15', '60–90 s', 'Full stretch at the bottom with a 1-second pause, rise all the way up on your toes.'],
+      ['Hanging Knee Raise', 'Abs', '3', '10–15', '60 s', 'Avoid swinging. Curl your pelvis up toward your chest, lower slowly.'],
+    ] },
+  { day: 'Thursday', short: 'THU', name: 'Push', accent: 'B', focus: 'Chest · Shoulders · Triceps', time: '60–70 min',
+    desc: 'Volume push day. Slightly higher reps and different angles than Monday so the same muscles get a second, fresh stimulus.',
+    ex: [
+      ['Standing Overhead Press', 'Shoulders, triceps', '4', '6–8', '2–3 min', 'Squeeze glutes and abs, press the bar straight up past your face, finish with the bar over your mid-foot.'],
+      ['Dumbbell Bench Press', 'Chest', '3', '8–12', '2 min', 'Larger range than a barbell. Lower to a deep stretch, press up and slightly together.'],
+      ['Cable or Pec-Deck Fly', 'Chest', '3', '12–15', '90 s', 'Slight bend in elbows. Hug a big tree, squeeze the chest, return slowly to a stretch.'],
+      ['Dips (or Machine Dip)', 'Chest, triceps', '3', '8–12', '2 min', 'Lean slightly forward, lower until shoulders are just below elbows. Use assistance if needed.'],
+      ['Dumbbell Lateral Raise', 'Side delts', '4', '12–20', '60 s', 'Light weight, slight forward lean. Raise out to the sides to shoulder height.'],
+      ['Skull Crushers (EZ-Bar)', 'Triceps', '3', '10–12', '90 s', 'Lower the bar toward your forehead/behind your head, keep elbows pointing up, extend fully.'],
+    ] },
+  { day: 'Friday', short: 'FRI', name: 'Pull', accent: 'B', focus: 'Back · Rear Delts · Biceps', time: '60–75 min',
+    desc: 'Second pull day with a deadlift for total posterior-chain strength, plus single-arm and machine work for balanced development.',
+    ex: [
+      ['Conventional Deadlift', 'Back, glutes, hamstrings', '3', '4–6', '3 min', 'Bar over mid-foot, flat back, push the floor away. Learn this lift with the coach before going heavy.'],
+      ['Neutral-Grip Lat Pulldown', 'Lats', '3', '10–12', '2 min', 'Pull handles to upper chest, lean back slightly, control the stretch at the top.'],
+      ['One-Arm Dumbbell Row', 'Lats, mid back', '3', '8–12', '90 s', 'Hand and knee on the bench. Pull the dumbbell toward your hip, keep shoulders square.'],
+      ['Reverse Pec-Deck', 'Rear delts', '3', '12–15', '60–90 s', 'Arms slightly bent, open wide and squeeze the back of your shoulders.'],
+      ['Incline Dumbbell Curl', 'Biceps (long head)', '3', '10–12', '60–90 s', 'Sit back on a 45° bench so arms hang behind you. Curl without moving your elbows forward.'],
+      ['Cable Crunch', 'Abs', '3', '12–15', '60 s', 'Kneel, hold rope by your head, crunch your ribs toward your hips. Hips stay still.'],
+    ] },
+  { day: 'Saturday', short: 'SAT', name: 'Legs', accent: 'B', focus: 'Glutes · Hamstrings · Quads · Core', time: '60–75 min',
+    desc: 'Hip-focused leg day with single-leg work to fix imbalances and protect your knees, plus core training.',
+    ex: [
+      ['Barbell Hip Thrust', 'Glutes', '4', '8–10', '2 min', 'Upper back on a bench, bar on hips with a pad. Drive up until hips are fully extended, chin tucked.'],
+      ['Bulgarian Split Squat', 'Quads, glutes', '3', '8–10 / leg', '2 min', 'Rear foot on a bench. Drop straight down, front heel stays planted. Hold dumbbells for load.'],
+      ['Hack Squat or Goblet Squat', 'Quads', '3', '10–12', '2 min', 'Upright torso, controlled depth, push through the whole foot.'],
+      ['Seated Leg Curl', 'Hamstrings', '3', '10–15', '90 s', 'Seated curls train hamstrings at a long length — great for growth. Control every rep.'],
+      ['Leg Extension', 'Quads', '3', '12–15', '60–90 s', 'Pause and squeeze at the top, lower slowly.'],
+      ['Seated Calf Raise', 'Calves (soleus)', '3', '12–20', '60 s', 'Full stretch at the bottom, pause, rise high.'],
+      ['Plank', 'Core', '3', '30–60 s', '60 s', 'Elbows under shoulders, squeeze glutes and abs, body in one straight line.'],
+    ] },
+];
+
+const ytIcon = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>';
+const todayIdx = (new Date().getDay() + 6) % 7; // Mon = 0
+
+document.getElementById('dayTabs').innerHTML = PLAN.map((d, i) =>
+  `<button class="day-tab ${i === Math.min(todayIdx, 5) ? 'active' : ''}" data-i="${i}" type="button">${d.short} · ${d.name}<small>${i === todayIdx ? 'Today' : d.focus.split(' · ')[0]}</small></button>`).join('');
+
+document.getElementById('days').innerHTML = PLAN.map((d, i) => `
+  <section class="day" id="day-${i}">
+    <div class="day-head reveal">
+      <div><span class="eyebrow">${d.day}${i === todayIdx ? ' · Today' : ''}</span><h2>${d.name.toUpperCase()} <span>${d.accent}</span></h2></div>
+      <div class="day-meta"><span class="chip">${d.focus}</span><span class="chip">⏱ ${d.time}</span><span class="chip">${d.ex.length} exercises</span></div>
+    </div>
+    <p class="day-desc reveal">${d.desc}</p>
+    <div class="ex-list">
+      ${d.ex.map(([n, m, s, r, rest, tip], j) => `
+        <article class="ex reveal ${j % 2 ? 'd1' : ''}">
+          <div class="ex-top"><div class="ex-num">${j + 1}</div><div><h3>${n}</h3><div class="muscles">${m}</div></div></div>
+          <div class="ex-sets"><span><b>${s}</b> sets</span><span><b>${r}</b> reps</span><span>Rest <b>${rest}</b></span></div>
+          <p>${tip}</p>
+          <a class="yt" href="${yt(n.split(' (')[0].split(' / ')[0])}" target="_blank" rel="noopener">${ytIcon} Watch tutorial</a>
+        </article>`).join('')}
+    </div>
+    <div class="coach-note reveal"><i>💬</i><div>Any doubt about ${d.name.toLowerCase()} day exercises? Contact the coach — they can show you the movement and suggest an alternative if a machine is busy or something hurts.</div></div>
+  </section>`).join('');
+
+GF.init('workout');
+
+const tabs = [...document.querySelectorAll('.day-tab')];
+tabs.forEach((t) => t.addEventListener('click', () => document.getElementById('day-' + t.dataset.i).scrollIntoView({ behavior: 'smooth' })));
+const io = new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting) return;
+  const i = e.target.id.split('-')[1];
+  tabs.forEach((t) => t.classList.toggle('active', t.dataset.i === i));
+  tabs[i].scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+}), { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('.day').forEach((d) => io.observe(d));
+</script>
+</body>
+</html>

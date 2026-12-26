@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Admin — Gain Fitness Ekarool</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#070707">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon-192.png">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-body">
+
+<div class="login-wrap" id="loginView">
+  <form class="login-card" id="loginForm">
+    <img src="assets/logo.jpg" alt="Gain Fitness">
+    <h1 class="h-display" style="font-size:44px;margin:0">ADMIN <span class="hl">LOGIN</span></h1>
+    <p style="color:var(--muted);font-size:14px">Gain Fitness Ekarool — staff only</p>
+    <div class="field" style="text-align:left;margin:18px 0"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></div>
+    <button class="btn btn-primary" style="width:100%" type="submit">Log In</button>
+    <p class="form-msg error" id="loginMsg"></p>
+    <a href="index.html" style="color:var(--muted);font-size:13px">← Back to website</a>
+  </form>
+</div>
+
+<div id="adminView" hidden>
+  <main class="admin-main container">
+    <div class="demo-banner" id="demoBanner">Demo mode: the server isn't running, so data is saved only in this browser. Start the site with <b>node server.js</b> so registrations from every phone reach this page.</div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
+      <div><span class="eyebrow">Dashboard</span><h1 class="h-display" style="font-size:clamp(40px,9vw,64px);margin:6px 0 0">GYM <span class="hl">ADMIN</span></h1></div>
+      <div class="row-actions"><button class="btn btn-ghost btn-sm" id="refreshBtn" type="button">↻ Refresh</button><button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Log out</button></div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><span>Total members</span><b id="kTotal">0</b></div>
+      <div class="kpi"><span>New</span><b id="kNew">0</b></div>
+      <div class="kpi"><span>This week</span><b id="kWeek">0</b></div>
+      <div class="kpi"><span>Notifications</span><b id="kNotes">0</b></div>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="day-tab active" data-tab="regs" type="button">Registrations</button>
+      <button class="day-tab" data-tab="notes" type="button">Notifications</button>
+    </div>
+
+    <section class="panel" id="tab-regs">
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search name, phone, address…">
+        <select id="filter"><option value="">All status</option><option value="new">New</option><option value="contacted">Contacted</option><option value="active">Active</option></select>
+        <button class="btn btn-primary btn-sm" id="csvBtn" type="button">Export CSV</button>
+      </div>
+      <div class="reg-list" id="regList"></div>
+    </section>
+
+    <section class="panel" id="tab-notes" hidden>
+      <h3 style="margin-top:0">Send a notification to all members</h3>
+      <p style="color:var(--muted);font-size:14px;margin-top:-6px">It appears on the website and the app for everyone, with a bell badge and a banner.</p>
+      <form class="note-form" id="noteForm">
+        <div class="form-grid">
+          <div class="field"><label for="nTitle">Title</label><input id="nTitle" maxlength="100" required placeholder="e.g. Gym closed on Onam"></div>
+          <div class="field"><label for="nType">Type</label><select id="nType"><option value="info">General info</option><option value="offer">Offer</option><option value="alert">Important alert</option><option value="holiday">Holiday / timing</option></select></div>
+          <div class="field span-2"><label for="nMsg">Message</label><textarea id="nMsg" maxlength="1000" required placeholder="Write the message for all members…"></textarea></div>
+        </div>
+        <button class="btn btn-primary" type="submit">📢 Send to all members</button>
+      </form>
+      <h3 style="margin-top:30px">Sent notifications</h3>
+      <div id="noteList" class="reg-list"></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="modal"><div class="modal-card" id="modalCard"></div></div>
+
+<script src="js/common.js"></script>
+<script>
+const KEY = 'gf_admin_key';
+let key = sessionStorage.getItem(KEY) || '';
+let regs = [], notes = [];
+const $ = (id) => document.getElementById(id);
+const esc = GF.esc;
+
+async function call(method, path, body) {
+  const r = await GF.api(method, path, body, key);
+  if (r.status === 401) { logout(); throw new Error('Session expired'); }
+  return r;
+}
+
+$('loginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const r = await GF.api('POST', '/api/admin/login', {}, $('pw').value);
+  if (r.status === 200) { key = $('pw').value; sessionStorage.setItem(KEY, key); showAdmin(); }
+  else $('loginMsg').textContent = 'Wrong password.';
+});
+function logout() { key = ''; sessionStorage.removeItem(KEY); $('adminView').hidden = true; $('loginView').hidden = false; }
+$('logoutBtn').addEventListener('click', logout);
+$('refreshBtn').addEventListener('click', () => load().then(() => GF.toast('Updated')));
+
+async function showAdmin() {
+  $('loginView').hidden = true; $('adminView').hidden = false;
+  await load(); $('demoBanner').classList.toggle('show', GF.demoMode);
+}
+async function load() {
+  const [a, b] = await Promise.all([call('GET', '/api/admin/registrations'), GF.api('GET', '/api/notifications')]);
+  regs = a.data || []; notes = b.data || []; render();
+}
+
+function render() {
+  const week = Date.now() - 7 * 864e5;
+  $('kTotal').textContent = regs.length;
+  $('kNew').textContent = regs.filter((r) => r.status === 'new').length;
+  $('kWeek').textContent = regs.filter((r) => new Date(r.createdAt) > week).length;
+  $('kNotes').textContent = notes.length;
+
+  const q = $('search').value.toLowerCase(), f = $('filter').value;
+  const list = regs.filter((r) => (!f || r.status === f) && [r.name, r.phone, r.address, r.guardianName].join(' ').toLowerCase().includes(q));
+  $('regList').innerHTML = list.length ? list.map((r) => `
+    <div class="reg" data-id="${esc(r.id)}">
+      <div class="ava">${esc((r.name || '?').trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase())}</div>
+      <div><b>${esc(r.name)}</b><small>${esc(r.phone)} · ${esc(r.age)} yrs · ${GF.timeAgo(r.createdAt)}</small></div>
+      <span class="status ${esc(r.status)}">${esc(r.status)}</span>
+    </div>`).join('') : `<div class="empty">${regs.length ? 'No matches.' : 'No registrations yet. When a member submits the form, their full details appear here.'}</div>`;
+
+  $('noteList').innerHTML = notes.length ? notes.map((n) => `
+    <div class="notice ${esc(n.type)}" style="display:flex;gap:12px;align-items:flex-start">
+      <div style="flex:1"><b>${esc(n.title)}</b><p>${esc(n.message)}</p><time>${GF.timeAgo(n.createdAt)}</time></div>
+      <button class="btn btn-danger btn-sm" data-del-note="${esc(n.id)}" type="button">Delete</button>
+    </div>`).join('') : '<div class="empty">No notifications sent yet.</div>';
+}
+$('search').addEventListener('input', render); $('filter').addEventListener('change', render);
+
+document.querySelectorAll('.admin-tabs .day-tab').forEach((t) => t.addEventListener('click', () => {
+  document.querySelectorAll('.admin-tabs .day-tab').forEach((x) => x.classList.toggle('active', x === t));
+  $('tab-regs').hidden = t.dataset.tab !== 'regs'; $('tab-notes').hidden = t.dataset.tab !== 'notes';
+}));
+
+/* detail modal */
+const bmi = (h, w) => { const m = h / 100; return m > 0 ? (w / (m * m)).toFixed(1) : '-'; };
+$('regList').addEventListener('click', (e) => {
+  const row = e.target.closest('.reg'); if (!row) return;
+  const r = regs.find((x) => x.id === row.dataset.id); if (!r) return;
+  const d = (label, v, full) => `<div class="${full ? 'full' : ''}"><span>${label}</span><b>${esc(v) || '-'}</b></div>`;
+  $('modalCard').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <h2 class="h-display" style="font-size:40px;margin:0">${esc(r.name)}</h2>
+      <button class="icon-btn" data-close type="button" aria-label="Close">✕</button>
+    </div>
+    <span class="status ${esc(r.status)}">${esc(r.status)}</span>
+    <div class="detail-grid">
+      ${d('Phone', r.phone)}${d('Age', r.age + ' yrs')}
+      ${d('Height', r.height + ' cm')}${d('Weight', r.weight + ' kg')}
+      ${d('BMI', bmi(+r.height, +r.weight))}${d('Goal', r.goal)}
+      ${d('Address', r.address, true)}
+      ${d('Guardian name', r.guardianName)}${d('Guardian number', r.guardianPhone)}
+      ${d('Agreement', r.agreed ? 'Accepted ✓' : 'Not accepted')}${d('Registered', new Date(r.createdAt).toLocaleString('en-IN'))}
+    </div>
+    <div class="row-actions">
+      <a class="btn btn-primary btn-sm" href="tel:${esc(r.phone)}">📞 Call</a>
+      <a class="btn btn-ghost btn-sm" href="https://wa.me/${esc(String(r.phone).replace(/\D/g, '').replace(/^(\d{10})$/, '91$1'))}" target="_blank" rel="noopener">WhatsApp</a>
+      <select class="btn btn-ghost btn-sm" data-status style="background:#0a0a0a">
+        ${['new', 'contacted', 'active'].map((s) => `<option value="${s}" ${s === r.status ? 'selected' : ''}>Mark ${s}</option>`).join('')}
+      </select>
+      <button class="btn btn-danger btn-sm" data-delete type="button">Delete</button>
+    </div>`;
+  $('modal').classList.add('open');
+  const card = $('modalCard');
+  card.querySelector('[data-close]').onclick = closeModal;
+  card.querySelector('[data-status]').onchange = async (ev) => {
+    await call('PATCH', '/api/admin/registrations/' + r.id, { status: ev.target.value });
+    r.status = ev.target.value; render(); GF.toast('Status updated'); closeModal();
+  };
+  card.querySelector('[data-delete]').onclick = async () => {
+    if (!confirm(`Delete ${r.name}'s registration? This cannot be undone.`)) return;
+    await call('DELETE', '/api/admin/registrations/' + r.id); regs = regs.filter((x) => x.id !== r.id); render(); closeModal(); GF.toast('Deleted');
+  };
+});
+function closeModal() { $('modal').classList.remove('open'); }
+$('modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+/* notifications */
+$('noteForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const r = await call('POST', '/api/admin/notifications', { title: $('nTitle').value, message: $('nMsg').value, type: $('nType').value });
+  if (r.status >= 400) return GF.toast(r.data.error || 'Could not send');
+  e.target.reset(); notes.unshift(r.data); render(); GF.toast('Sent to all members 📢');
+});
+$('noteList').addEventListener('click', async (e) => {
+  const id = e.target.dataset.delNote; if (!id || !confirm('Delete this notification?')) return;
+  await call('DELETE', '/api/admin/notifications/' + id); notes = notes.filter((n) => n.id !== id); render();
+});
+
+/* CSV export */
+$('csvBtn').addEventListener('click', () => {
+  const cols = ['name', 'phone', 'address', 'age', 'height', 'weight', 'goal', 'guardianName', 'guardianPhone', 'status', 'createdAt'];
+  const cell = (v) => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+  const csv = [cols.join(','), ...regs.map((r) => cols.map((c) => cell(r[c])).join(','))].join('\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+  a.download = 'gain-fitness-members.csv'; a.click();
+});
+
+if (key) showAdmin().catch(logout);
+</script>
+</body>
+</html>

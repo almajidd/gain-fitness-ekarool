@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Gain Fitness Ekarool — Train. Gain. Repeat.</title>
   <meta name="description" content="Gain Fitness, Ekarool — strength training, expert coaches and science-based workout plans. Register today.">
-  <meta name="theme-color" content="#070707">
+  <meta name="theme-color" content="#0a0f1a">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="assets/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -19,33 +19,29 @@
 </head>
 <body>
 
-<!-- ================= 1. HERO — "enter the gym" 3D scroll ================= -->
+<!-- ================= 1. HERO — classic full-screen with gentle parallax ================= -->
 <section class="hero" id="top">
-  <div class="hero-stage">
-    <div class="hero-glow"></div>
-    <div class="floor" aria-hidden="true"></div>
-    <canvas id="particles" aria-hidden="true"></canvas>
-    <div class="tunnel" id="tunnel" aria-hidden="true"></div>
-
-    <div class="door door-top" aria-hidden="true"><span>GAIN</span></div>
-    <div class="door door-bottom" aria-hidden="true"><span>FITNESS</span></div>
-    <div class="seam" aria-hidden="true"></div>
-    <div class="intro-meta" aria-hidden="true"><span>Ekarool</span><i></i><span>Strength Home</span></div>
-
-    <div class="hero-final">
-      <div class="final-logo"><img src="assets/logo.jpg" alt="Gain Fitness logo"></div>
-      <span class="eyebrow">Ekarool's Strength Home</span>
-      <h1 class="h-display">GAIN <span class="hl">FITNESS</span></h1>
-      <p class="lead">Real iron, real coaches, real results. A no-nonsense gym in the heart of Ekarool where every rep is guided and every member is family.</p>
-      <div class="hero-buttons">
-        <a href="#register" class="btn btn-primary">Register Now →</a>
-        <a href="#gallery" class="btn btn-ghost">View Our Gym</a>
-      </div>
-    </div>
-
-    <div class="scroll-cue"><i></i>Scroll to enter</div>
-    <div class="hero-progress"></div>
+  <div class="hero-media" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=70" alt="" fetchpriority="high"
+         onerror="this.style.display='none'">
   </div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <img class="hero-badge" src="assets/logo.jpg" alt="Gain Fitness logo">
+    <span class="eyebrow">Ekarool's Strength Home</span>
+    <h1 class="h-display"><span>GAIN</span> <span class="hl">FITNESS</span></h1>
+    <p class="lead">Real iron, real coaches, real results. A friendly, no-nonsense gym in the heart of Ekarool where every rep is guided and every member is family.</p>
+    <div class="hero-buttons">
+      <a href="#register" class="btn btn-primary">Register Now →</a>
+      <a href="#gallery" class="btn btn-ghost">View Our Gym</a>
+    </div>
+    <ul class="hero-facts">
+      <li><b>Mon – Sat</b><span>Training days</span></li>
+      <li><b>2</b><span>Personal trainers</span></li>
+      <li><b>1 – 12</b><span>Month plans</span></li>
+    </ul>
+  </div>
+  <a class="scroll-cue" href="#about" aria-label="Scroll to About"><i></i>Scroll</a>
 </section>
 
 <!-- ================= 2. ABOUT ================= -->
@@ -90,25 +86,25 @@
         <div class="chips"><span class="chip">Founder</span><span class="chip">Vision</span></div>
       </article>
       <article class="member reveal reveal-zoom d1" data-initial="S">
-        <div class="avatar">SK</div>
-        <div class="role">Head Trainer</div>
-        <h3>Sai Karthik</h3>
-        <p>Strength and muscle-building specialist. Focused on perfect form and steady progressive overload.</p>
-        <div class="chips"><span class="chip">Strength</span><span class="chip">Hypertrophy</span><span class="chip">Form</span></div>
-      </article>
-      <article class="member reveal reveal-zoom d2" data-initial="V">
-        <div class="avatar">VP</div>
-        <div class="role">Trainer</div>
-        <h3>Vishnu Prasad</h3>
-        <p>Fat-loss and conditioning coach. Builds sustainable routines that fit real life.</p>
-        <div class="chips"><span class="chip">Fat Loss</span><span class="chip">Conditioning</span><span class="chip">Mobility</span></div>
-      </article>
-      <article class="member reveal reveal-zoom d3" data-initial="S">
         <div class="avatar">SH</div>
         <div class="role">Gym Manager</div>
         <h3>Shabir</h3>
         <p>Your go-to for memberships, timings and anything you need at the gym.</p>
         <div class="chips"><span class="chip">Memberships</span><span class="chip">Support</span></div>
+      </article>
+      <article class="member reveal reveal-zoom d2" data-initial="S">
+        <div class="avatar">SK</div>
+        <div class="role">Trainer</div>
+        <h3>Sai Karthik</h3>
+        <p>Strength and muscle-building coach. Focused on perfect form and steady progressive overload.</p>
+        <div class="chips"><span class="chip">Strength</span><span class="chip">Muscle Gain</span><span class="chip">Form</span></div>
+      </article>
+      <article class="member reveal reveal-zoom d3" data-initial="V">
+        <div class="avatar">VP</div>
+        <div class="role">Trainer</div>
+        <h3>Vishnu Prasad</h3>
+        <p>Fat-loss and conditioning coach. Builds sustainable routines that fit real life.</p>
+        <div class="chips"><span class="chip">Fat Loss</span><span class="chip">Conditioning</span><span class="chip">Mobility</span></div>
       </article>
     </div>
   </div>

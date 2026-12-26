@@ -19,19 +19,21 @@
 </head>
 <body>
 
-<!-- ================= 1. HERO — cinematic scroll ================= -->
+<!-- ================= 1. HERO — "enter the gym" 3D scroll ================= -->
 <section class="hero" id="top">
   <div class="hero-stage">
-    <div class="hero-bg"></div>
-    <canvas id="particles"></canvas>
-    <div class="hero-rings"><span></span><span></span><span></span></div>
-    <div class="hero-logo"><img src="assets/logo.jpg" alt="Gain Fitness logo"></div>
-    <div class="hero-words">
-      <h2 data-w="0">TRAIN</h2>
-      <h2 data-w="1" class="solid">GAIN</h2>
-      <h2 data-w="2">REPEAT</h2>
-    </div>
-    <div class="hero-content">
+    <div class="hero-glow"></div>
+    <div class="floor" aria-hidden="true"></div>
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <div class="tunnel" id="tunnel" aria-hidden="true"></div>
+
+    <div class="door door-top" aria-hidden="true"><span>GAIN</span></div>
+    <div class="door door-bottom" aria-hidden="true"><span>FITNESS</span></div>
+    <div class="seam" aria-hidden="true"></div>
+    <div class="intro-meta" aria-hidden="true"><span>Ekarool</span><i></i><span>Strength Home</span></div>
+
+    <div class="hero-final">
+      <div class="final-logo"><img src="assets/logo.jpg" alt="Gain Fitness logo"></div>
       <span class="eyebrow">Ekarool's Strength Home</span>
       <h1 class="h-display">GAIN <span class="hl">FITNESS</span></h1>
       <p class="lead">Real iron, real coaches, real results. A no-nonsense gym in the heart of Ekarool where every rep is guided and every member is family.</p>
@@ -40,17 +42,11 @@
         <a href="#gallery" class="btn btn-ghost">View Our Gym</a>
       </div>
     </div>
-    <div class="scroll-cue"><i></i>Scroll</div>
+
+    <div class="scroll-cue"><i></i>Scroll to enter</div>
     <div class="hero-progress"></div>
   </div>
 </section>
-
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>STRENGTH</span><span>DISCIPLINE</span><span>GAIN FITNESS</span><span>NO EXCUSES</span><span>EKAROOL</span><span>TRAIN HARD</span>
-    <span>STRENGTH</span><span>DISCIPLINE</span><span>GAIN FITNESS</span><span>NO EXCUSES</span><span>EKAROOL</span><span>TRAIN HARD</span>
-  </div>
-</div>
 
 <!-- ================= 2. ABOUT ================= -->
 <section class="section" id="about">
@@ -164,6 +160,15 @@
           <div class="field"><label for="goal">Goal</label><select id="goal" name="goal"><option>Muscle gain</option><option>Fat loss</option><option>Strength</option><option>General fitness</option></select></div>
         </div>
         <div class="bmi" id="bmi"></div>
+
+        <div class="form-legend">Membership Plan *</div>
+        <div class="plan-options" role="radiogroup" aria-label="Membership plan">
+          <label class="plan"><input type="radio" name="months" value="1" checked><span><b>1</b>Month</span></label>
+          <label class="plan"><input type="radio" name="months" value="3"><span><b>3</b>Months</span></label>
+          <label class="plan"><input type="radio" name="months" value="6"><span><b>6</b>Months</span></label>
+          <label class="plan"><input type="radio" name="months" value="12"><span><b>12</b>Months</span></label>
+        </div>
+        <p class="plan-note" id="planNote"></p>
 
         <div class="form-legend">Guardian / Emergency Contact</div>
         <div class="form-grid">

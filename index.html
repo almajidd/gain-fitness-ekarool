@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gain Fitness Ekarool — Train. Gain. Repeat.</title>
+  <meta name="description" content="Gain Fitness, Ekarool — strength training, expert coaches and science-based workout plans. Register today.">
+  <meta name="theme-color" content="#070707">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Gain Fitness">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ================= 1. HERO — cinematic scroll ================= -->
+<section class="hero" id="top">
+  <div class="hero-stage">
+    <div class="hero-bg"></div>
+    <canvas id="particles"></canvas>
+    <div class="hero-rings"><span></span><span></span><span></span></div>
+    <div class="hero-logo"><img src="assets/logo.jpg" alt="Gain Fitness logo"></div>
+    <div class="hero-words">
+      <h2 data-w="0">TRAIN</h2>
+      <h2 data-w="1" class="solid">GAIN</h2>
+      <h2 data-w="2">REPEAT</h2>
+    </div>
+    <div class="hero-content">
+      <span class="eyebrow">Ekarool's Strength Home</span>
+      <h1 class="h-display">GAIN <span class="hl">FITNESS</span></h1>
+      <p class="lead">Real iron, real coaches, real results. A no-nonsense gym in the heart of Ekarool where every rep is guided and every member is family.</p>
+      <div class="hero-buttons">
+        <a href="#register" class="btn btn-primary">Register Now →</a>
+        <a href="#gallery" class="btn btn-ghost">View Our Gym</a>
+      </div>
+    </div>
+    <div class="scroll-cue"><i></i>Scroll</div>
+    <div class="hero-progress"></div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>STRENGTH</span><span>DISCIPLINE</span><span>GAIN FITNESS</span><span>NO EXCUSES</span><span>EKAROOL</span><span>TRAIN HARD</span>
+    <span>STRENGTH</span><span>DISCIPLINE</span><span>GAIN FITNESS</span><span>NO EXCUSES</span><span>EKAROOL</span><span>TRAIN HARD</span>
+  </div>
+</div>
+
+<!-- ================= 2. ABOUT ================= -->
+<section class="section" id="about">
+  <div class="container about-grid">
+    <div class="about-media reveal reveal-left">
+      <img id="aboutImg" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1000&q=70" alt="Member training at Gain Fitness" loading="lazy"
+           onerror="this.src='assets/logo.jpg'">
+      <div class="tag"><b>100%</b>Coach-guided training</div>
+    </div>
+    <div>
+      <span class="eyebrow reveal">About Us</span>
+      <h2 class="h-display reveal d1">BUILT FOR <span class="hl">GAINS</span>,<br>MADE FOR YOU</h2>
+      <p class="lead reveal d2">Gain Fitness Ekarool is more than a gym. It is a place where beginners learn the right technique and experienced lifters push past plateaus. Our coaches build your plan around your body, your goal and your schedule — whether that is fat loss, muscle gain, strength or simply feeling better every day.</p>
+      <div class="features">
+        <div class="feature reveal d2"><i>🏋️</i><div><b>Strength &amp; Hypertrophy Zone</b><p>Free weights, racks, benches and machines for every muscle group.</p></div></div>
+        <div class="feature reveal d3"><i>🧠</i><div><b>Science-Based Programs</b><p>Weekly Monday–Saturday splits built on research, not trends.</p></div></div>
+        <div class="feature reveal d4"><i>🤝</i><div><b>Personal Attention</b><p>Coaches on the floor to correct form and keep you safe.</p></div></div>
+      </div>
+      <div class="stats">
+        <div class="stat reveal d1"><b data-count="6">0</b><span>Training days a week</span></div>
+        <div class="stat reveal d2"><b data-count="3">0</b><span>Expert staff</span></div>
+        <div class="stat reveal d3"><b data-count="40" data-suffix="+">0</b><span>Exercises with tutorials</span></div>
+        <div class="stat reveal d4"><b data-count="100" data-suffix="%">0</b><span>Commitment to you</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3. TEAM ================= -->
+<section class="section" id="team" style="background:var(--bg-2)">
+  <div class="container">
+    <span class="eyebrow reveal">Our Team</span>
+    <h2 class="h-display reveal d1">THE PEOPLE BEHIND <span class="hl">YOUR GAINS</span></h2>
+    <p class="lead reveal d2">Certified guidance, honest feedback and daily motivation. Have a doubt about any exercise? Just ask your coach.</p>
+    <div class="team-grid">
+      <article class="member owner reveal reveal-zoom" data-initial="O">
+        <div class="avatar">O</div>
+        <div class="role">Owner &amp; Founder</div>
+        <h3>Owner Name</h3>
+        <p>The vision behind Gain Fitness — bringing a world-class training space to Ekarool.</p>
+        <div class="chips"><span class="chip">Founder</span><span class="chip">Vision</span></div>
+      </article>
+      <article class="member reveal reveal-zoom d1" data-initial="S">
+        <div class="avatar">SK</div>
+        <div class="role">Head Trainer</div>
+        <h3>Sai Karthik</h3>
+        <p>Strength and muscle-building specialist. Focused on perfect form and steady progressive overload.</p>
+        <div class="chips"><span class="chip">Strength</span><span class="chip">Hypertrophy</span><span class="chip">Form</span></div>
+      </article>
+      <article class="member reveal reveal-zoom d2" data-initial="V">
+        <div class="avatar">VP</div>
+        <div class="role">Trainer</div>
+        <h3>Vishnu Prasad</h3>
+        <p>Fat-loss and conditioning coach. Builds sustainable routines that fit real life.</p>
+        <div class="chips"><span class="chip">Fat Loss</span><span class="chip">Conditioning</span><span class="chip">Mobility</span></div>
+      </article>
+      <article class="member reveal reveal-zoom d3" data-initial="S">
+        <div class="avatar">SH</div>
+        <div class="role">Gym Manager</div>
+        <h3>Shabir</h3>
+        <p>Your go-to for memberships, timings and anything you need at the gym.</p>
+        <div class="chips"><span class="chip">Memberships</span><span class="chip">Support</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. GALLERY — horizontal scroll ================= -->
+<section class="gallery" id="gallery">
+  <div class="gallery-stage">
+    <div class="container gallery-head">
+      <span class="eyebrow">Inside Gain Fitness</span>
+      <h2 class="h-display" style="margin-bottom:0">VIEW OUR <span class="hl">GYM</span></h2>
+    </div>
+    <div class="gallery-track" id="galleryTrack">
+      <figure class="g-item"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=70" alt="Weights area" loading="lazy"><figcaption><small>01</small>Weights Area</figcaption></figure>
+      <figure class="g-item"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=70" alt="Strength training" loading="lazy"><figcaption><small>02</small>Strength Training</figcaption></figure>
+      <figure class="g-item"><img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=900&q=70" alt="Machines" loading="lazy"><figcaption><small>03</small>Machine Zone</figcaption></figure>
+      <figure class="g-item"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=900&q=70" alt="Dumbbell training" loading="lazy"><figcaption><small>04</small>Dumbbell Rack</figcaption></figure>
+      <figure class="g-item"><img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=70" alt="Training session" loading="lazy"><figcaption><small>05</small>Coached Sessions</figcaption></figure>
+      <figure class="g-item"><img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=900&q=70" alt="Cardio and conditioning" loading="lazy"><figcaption><small>06</small>Conditioning</figcaption></figure>
+    </div>
+    <div class="gallery-bar"><i id="galleryBar"></i></div>
+  </div>
+</section>
+
+<!-- ================= 5. REGISTRATION ================= -->
+<section class="section" id="register">
+  <div class="container register-wrap">
+    <aside class="register-aside">
+      <span class="eyebrow reveal">Join The Team</span>
+      <h2 class="h-display reveal d1">START YOUR <span class="hl">TRANSFORMATION</span></h2>
+      <p class="lead reveal d2">Fill in the form and our manager will contact you to confirm your membership. Your details go straight to our team.</p>
+      <div class="coach-note reveal d3"><i>💬</i><div>Not sure which plan suits you? Register and ask your coach — Sai Karthik and Vishnu Prasad will guide you from day one.</div></div>
+    </aside>
+
+    <div class="form-card reveal reveal-right">
+      <form id="regForm" novalidate>
+        <div class="form-legend">Personal Details</div>
+        <div class="form-grid">
+          <div class="field span-2"><label for="name">Full name *</label><input id="name" name="name" autocomplete="name" required placeholder="Your full name"><span class="err"></span></div>
+          <div class="field"><label for="phone">Phone number *</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="10-digit mobile"><span class="err"></span></div>
+          <div class="field"><label for="age">Age *</label><input id="age" name="age" type="number" inputmode="numeric" min="10" max="100" required placeholder="Years"><span class="err"></span></div>
+          <div class="field span-2"><label for="address">Address *</label><textarea id="address" name="address" autocomplete="street-address" required placeholder="House name, place, post, PIN"></textarea><span class="err"></span></div>
+        </div>
+
+        <div class="form-legend">Body Details</div>
+        <div class="form-grid three">
+          <div class="field"><label for="height">Height *</label><div class="unit" data-unit="cm"><input id="height" name="height" type="number" inputmode="decimal" min="90" max="250" required placeholder="170"></div><span class="err"></span></div>
+          <div class="field"><label for="weight">Weight *</label><div class="unit" data-unit="kg"><input id="weight" name="weight" type="number" inputmode="decimal" min="25" max="300" required placeholder="70"></div><span class="err"></span></div>
+          <div class="field"><label for="goal">Goal</label><select id="goal" name="goal"><option>Muscle gain</option><option>Fat loss</option><option>Strength</option><option>General fitness</option></select></div>
+        </div>
+        <div class="bmi" id="bmi"></div>
+
+        <div class="form-legend">Guardian / Emergency Contact</div>
+        <div class="form-grid">
+          <div class="field"><label for="guardianName">Guardian name *</label><input id="guardianName" name="guardianName" required placeholder="Parent / spouse / relative"><span class="err"></span></div>
+          <div class="field"><label for="guardianPhone">Guardian number *</label><input id="guardianPhone" name="guardianPhone" type="tel" inputmode="tel" required placeholder="10-digit mobile"><span class="err"></span></div>
+        </div>
+
+        <div class="agreement" tabindex="0">
+          <h5>Membership Agreement &amp; Liability Waiver</h5>
+          <ol>
+            <li>I am voluntarily joining Gain Fitness, Ekarool and taking part in exercise at my own risk.</li>
+            <li>I understand that physical training carries a risk of injury. <b>Gain Fitness, its owner, manager and trainers are not responsible for any injury, illness or loss</b> that happens to me while using the gym, its equipment or its programs.</li>
+            <li>I confirm I have no medical condition that stops me from exercising, or I have my doctor's approval. I will tell my trainer about any health issue.</li>
+            <li>I will follow the trainers' instructions, use equipment correctly, re-rack weights and respect other members.</li>
+            <li>I am responsible for my personal belongings inside the gym.</li>
+            <li>The details I have given in this form are true. My guardian contact may be called in an emergency.</li>
+          </ol>
+        </div>
+        <label class="check"><input type="checkbox" id="agreed" name="agreed"><span>I have read and agree to the membership agreement. I understand that the gym is not responsible for any injury I get at the gym. *</span></label>
+
+        <button class="btn btn-primary" type="submit" style="width:100%" id="regBtn">Register Now</button>
+        <p class="form-msg" id="formMsg" role="alert"></p>
+      </form>
+
+      <div class="success" id="regSuccess">
+        <div class="tick">✓</div>
+        <h3 class="h-display" style="font-size:52px;margin:0">WELCOME TO THE TEAM!</h3>
+        <p class="lead" style="margin:10px auto 24px">Your registration is received. Our manager Shabir will contact you soon. Meanwhile, check out your weekly workout plan.</p>
+        <a class="btn btn-primary" href="workout.html">See Workout Plan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#top"><img src="assets/logo.jpg" alt=""><span>GAIN FITNESS<small>EKAROOL</small></span></a>
+        <p style="margin-top:14px;max-width:340px">Train hard, stay consistent and let us guide you. Any doubt about your training? Contact your coach anytime.</p>
+        <button class="btn btn-primary btn-sm install-btn" type="button">Install the Gain Fitness App</button>
+      </div>
+      <div><h6>Explore</h6><a href="#about">About</a><a href="#team">Our Team</a><a href="#gallery">Gallery</a><a href="workout.html">Workout Plan</a><a href="#register">Register</a></div>
+      <div><h6>Visit</h6><p style="margin:0">Gain Fitness<br>Ekarool, Kerala</p><p>Mon – Sat<br>Open daily for training</p></div>
+    </div>
+    <div class="copy"><span>© <span id="year"></span> Gain Fitness Ekarool. All rights reserved.</span><a href="admin.html" style="display:inline">Admin</a></div>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

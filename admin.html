@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Admin — Gain Fitness Ekarool</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#121212">
+  <meta name="theme-color" content="#0e0f13">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="assets/icon-192.png">
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -237,7 +237,7 @@ $('regList').addEventListener('click', (e) => {
       <a class="btn btn-primary btn-sm" href="tel:${esc(r.phone)}">📞 Call</a>
       <a class="btn btn-ghost btn-sm" href="${r.expiresAt ? waReminder(r) : 'https://wa.me/' + waNumber(r.phone)}" target="_blank" rel="noopener">WhatsApp</a>
       <span class="renew">${renewSelect(r)}</span>
-      <select class="btn btn-ghost btn-sm" data-status style="background:#141414">
+      <select class="btn btn-ghost btn-sm" data-status style="background:#111216">
         ${['new', 'contacted', 'active'].map((s) => `<option value="${s}" ${s === r.status ? 'selected' : ''}>Mark ${s}</option>`).join('')}
       </select>
       <button class="btn btn-danger btn-sm" data-delete type="button">Delete</button>

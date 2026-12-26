@@ -1,5 +1,5 @@
 // Gain Fitness app — offline support. Pages: network first, assets: cache first. API is never cached.
-const CACHE = 'gain-fitness-v5';
+const CACHE = 'gain-fitness-v6';
 const CORE = ['./', 'index.html', 'workout.html', 'admin.html', 'css/style.css', 'js/common.js', 'js/home.js',
   'assets/logo.jpg', 'assets/icon-192.png', 'assets/icon-512.png', 'manifest.json'];
 

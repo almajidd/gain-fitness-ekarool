@@ -7,16 +7,88 @@ const ease = (t) => 1 - Math.pow(1 - t, 3);
 const smooth = (t) => t * t * (3 - 2 * t);             // gentle start and stop
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------------- Hero: gentle parallax as you scroll away ---------------- */
+/* ---------------- Hero: doorway → step inside → someone training → GAIN FITNESS EKAROOL ---------------- */
 const hero = document.querySelector('.hero');
-const heroMedia = document.querySelector('.hero-media');
-const heroInner = document.querySelector('.hero-inner');
+const sceneOut = document.querySelector('.scene-out'), sceneIn = document.querySelector('.scene-in');
+const shade = document.querySelector('.hero-shade'), intro = document.querySelector('.intro');
+const cap1 = document.querySelector('.caption .c1'), cap2 = document.querySelector('.caption .c2');
+const place = document.querySelector('.place'), heroLead = document.querySelector('.hero-title .lead');
+const heroBtns = document.querySelector('.hero-buttons'), heroTitle = document.querySelector('.hero-title');
+const cue = document.querySelector('.scroll-cue'), bar = document.querySelector('.hero-progress');
+// split GAIN / FITNESS into letters that rise one by one
+document.querySelectorAll('.big .word').forEach((w) => {
+  w.innerHTML = [...w.textContent].map((c) => `<span class="ch"><i>${c}</i></span>`).join('');
+});
+const letters = [...document.querySelectorAll('.big .ch i')];
+const isMobile = () => innerWidth < 700;
+
 function heroFrame() {
   if (reduced) return;
-  const h = hero.offsetHeight, y = Math.min(scrollY, h);
-  heroMedia.style.transform = `translateY(${y * 0.35}px)`;          // background moves slower than the page
-  heroInner.style.transform = `translateY(${y * 0.15}px)`;
-  heroInner.style.opacity = String(1 - clamp(y / (h * 0.7)));       // content fades as it leaves
+  const total = hero.offsetHeight - innerHeight;
+  const p = clamp(-hero.getBoundingClientRect().top / total);
+
+  // 1. walk through the doorway: the framed view opens to full screen and the camera moves forward
+  const walk = smooth(range(p, 0, 0.34));
+  const [t, s] = isMobile() ? [20, 8] : [16, 20];
+  const k = 1 - walk;
+  sceneOut.style.clipPath = `inset(${t * k}% ${s * k}% ${(t + (isMobile() ? 2 : 0)) * k}% ${s * k}% round ${22 * k}px)`;
+  sceneOut.style.transform = `scale(${1 + range(p, 0, 0.46) * 0.45})`;
+  intro.style.opacity = String(1 - range(p, 0, 0.12));
+  intro.style.transform = `translateY(${-range(p, 0, 0.12) * 30}px)`;
+  cue.style.opacity = String(1 - range(p, 0, 0.06));
+
+  // 2. inside: cross-fade to someone working out, still drifting forward
+  const inside = smooth(range(p, 0.3, 0.48));
+  sceneIn.style.opacity = String(inside);
+  sceneIn.style.transform = `scale(${1.28 - range(p, 0.3, 1) * 0.24})`;
+  sceneOut.style.opacity = String(1 - range(p, 0.42, 0.5));
+  shade.style.opacity = String(range(p, 0.18, 0.4) * 0.5 + range(p, 0.5, 0.62) * 0.5);
+
+  // captions
+  cap1.style.opacity = String(range(p, 0.1, 0.16) * (1 - range(p, 0.3, 0.36)));
+  cap2.style.opacity = String(range(p, 0.36, 0.42) * (1 - range(p, 0.52, 0.58)));
+  cap1.style.transform = `translateY(${(1 - range(p, 0.1, 0.16)) * 12}px)`;
+  cap2.style.transform = `translateY(${(1 - range(p, 0.36, 0.42)) * 12}px)`;
+
+  // 3. the name: letters rise one by one, then EKAROOL, then text + buttons
+  letters.forEach((el, i) => {
+    const a = 0.54 + i * 0.012;
+    el.style.transform = `translateY(${(1 - ease(range(p, a, a + 0.06))) * 105}%)`;
+  });
+  const pl = ease(range(p, 0.68, 0.78));
+  place.style.opacity = String(pl);
+  place.style.letterSpacing = place.style.paddingLeft = `${1.2 - pl * 0.75}em`;
+  const ld = ease(range(p, 0.76, 0.84)), bt = ease(range(p, 0.8, 0.88));
+  heroLead.style.opacity = String(ld); heroLead.style.transform = `translateY(${(1 - ld) * 24}px)`;
+  heroBtns.style.opacity = String(bt); heroBtns.style.transform = `translateY(${(1 - bt) * 24}px)`;
+  heroTitle.style.pointerEvents = bt > 0.6 ? 'auto' : 'none';
+  bar.style.width = p * 100 + '%';
+}
+
+/* ---------------- Team: owner → manager → trainers, one card per scroll step ---------------- */
+const team = document.querySelector('.team');
+const cards = [...document.querySelectorAll('.tcard')];
+const dots = [...document.querySelectorAll('.team-dots span')];
+team.style.height = `${(cards.length - 1) * 85 + 100}vh`;
+function teamFrame() {
+  if (reduced) return;
+  const total = team.offsetHeight - innerHeight;
+  const p = clamp(-team.getBoundingClientRect().top / total);
+  const steps = cards.length - 1;
+  const pos = p * steps;                                   // 0 … 3
+  cards.forEach((c, i) => {
+    // swap i-1 → i happens while pos goes from i-1 to i; hold the card still for part of each step
+    const into = i === 0 ? 1 : smooth(clamp((pos - (i - 1)) * 1.5 - 0.25));
+    const out = i === steps ? 0 : smooth(clamp((pos - i) * 1.5 - 0.25));
+    const x = (1 - into) * 115 - out * 115;                // comes in from the right, leaves to the left
+    const r = (1 - into) * 8 - out * 8;
+    const sc = 1 - out * 0.08;
+    c.style.transform = `translateX(${x}%) rotate(${r}deg) scale(${sc})`;
+    c.style.opacity = String(Math.min(into, 1 - out * 0.9));
+    c.style.zIndex = String(10 + i);
+  });
+  const active = Math.min(steps, Math.round(pos));
+  dots.forEach((d, i) => d.classList.toggle('on', i === active));
 }
 
 /* ---------------- Gallery horizontal scroll ---------------- */
@@ -43,7 +115,7 @@ function aboutFrame() {
 }
 
 let ticking = false;
-function frame() { heroFrame(); galleryFrame(); aboutFrame(); ticking = false; }
+function frame() { heroFrame(); teamFrame(); galleryFrame(); aboutFrame(); ticking = false; }
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
 addEventListener('resize', frame);
 frame();

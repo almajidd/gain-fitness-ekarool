@@ -7,61 +7,73 @@ const ease = (t) => 1 - Math.pow(1 - t, 3);
 const smooth = (t) => t * t * (3 - 2 * t);             // gentle start and stop
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------------- Hero: doorway → step inside → someone training → GAIN FITNESS EKAROOL ---------------- */
+/* ---------------- Hero: stencil GAIN → dive through the "I" → headline, card and badge ---------------- */
 const hero = document.querySelector('.hero');
-const sceneOut = document.querySelector('.scene-out'), sceneIn = document.querySelector('.scene-in');
-const shade = document.querySelector('.hero-shade'), intro = document.querySelector('.intro');
-const cap1 = document.querySelector('.caption .c1'), cap2 = document.querySelector('.caption .c2');
-const place = document.querySelector('.place'), heroLead = document.querySelector('.hero-title .lead');
-const heroBtns = document.querySelector('.hero-buttons'), heroTitle = document.querySelector('.hero-title');
-const cue = document.querySelector('.scroll-cue'), bar = document.querySelector('.hero-progress');
-// split GAIN / FITNESS into letters that rise one by one
-document.querySelectorAll('.big .word').forEach((w) => {
-  w.innerHTML = [...w.textContent].map((c) => `<span class="ch"><i>${c}</i></span>`).join('');
-});
-const letters = [...document.querySelectorAll('.big .ch i')];
-const isMobile = () => innerWidth < 700;
+const hPhoto = document.querySelector('.h-photo'), hShade = document.querySelector('.h-shade');
+const hMask = document.querySelector('.h-mask'), mText = document.querySelector('.m-text'), mLine = document.querySelector('.m-line');
+const hIntro = document.querySelector('.h-intro'), hFinal = document.querySelector('.h-final');
+const hLines = [...document.querySelectorAll('.h-head .ln i')], hPlace = document.querySelector('.h-place');
+const hRise = [...document.querySelectorAll('.h-rise')];
+const hCard = document.querySelector('.h-card'), hCardImg = document.querySelector('.h-card img');
+const hBadge = document.querySelector('.h-badge'), hBadgeRing = document.querySelector('.h-badge svg');
+const bar = document.querySelector('.hero-progress');
+
+// size the stencil word to the screen and aim the zoom at the centre of the letter "I"
+function sizeStencil() {
+  const W = innerWidth, H = innerHeight;
+  const fs = Math.min(W * (W < 700 ? 0.6 : 0.5), H * 0.62);
+  for (const t of [mText, mLine]) {
+    t.setAttribute('x', W / 2); t.setAttribute('y', H / 2); t.setAttribute('font-size', fs);
+  }
+  try {
+    const b = mLine.getExtentOfChar(2);                   // the "I" in G-A-I-N
+    hMask.style.transformOrigin = `${b.x + b.width / 2}px ${b.y + b.height / 2}px`;
+  } catch { hMask.style.transformOrigin = '50% 50%'; }
+}
+sizeStencil();
+document.fonts?.ready.then(() => { sizeStencil(); frame(); });
+addEventListener('resize', sizeStencil);
 
 function heroFrame() {
   if (reduced) return;
   const total = hero.offsetHeight - innerHeight;
   const p = clamp(-hero.getBoundingClientRect().top / total);
 
-  // 1. walk through the doorway: the framed view opens to full screen and the camera moves forward
-  const walk = smooth(range(p, 0, 0.34));
-  const [t, s] = isMobile() ? [20, 8] : [16, 20];
-  const k = 1 - walk;
-  sceneOut.style.clipPath = `inset(${t * k}% ${s * k}% ${(t + (isMobile() ? 2 : 0)) * k}% ${s * k}% round ${22 * k}px)`;
-  sceneOut.style.transform = `scale(${1 + range(p, 0, 0.46) * 0.45})`;
-  intro.style.opacity = String(1 - range(p, 0, 0.12));
-  intro.style.transform = `translateY(${-range(p, 0, 0.12) * 30}px)`;
-  cue.style.opacity = String(1 - range(p, 0, 0.06));
+  // 1. dive: zoom grows exponentially so it feels like constant forward speed
+  const z = smooth(range(p, 0.03, 0.42));
+  const scale = Math.pow(120, z);
+  hMask.style.transform = `scale(${scale})`;
+  hMask.style.opacity = String(1 - range(p, 0.34, 0.42));
+  mLine.style.opacity = String(0.9 * (1 - range(p, 0.03, 0.16)));
+  hIntro.style.opacity = String(1 - range(p, 0, 0.06));
+  hPhoto.style.transform = `scale(${1.3 - 0.3 * smooth(range(p, 0, 0.5))}) translateY(${-range(p, 0.5, 1) * 4}%)`;
 
-  // 2. inside: cross-fade to someone working out, still drifting forward
-  const inside = smooth(range(p, 0.3, 0.48));
-  sceneIn.style.opacity = String(inside);
-  sceneIn.style.transform = `scale(${1.28 - range(p, 0.3, 1) * 0.24})`;
-  sceneOut.style.opacity = String(1 - range(p, 0.42, 0.5));
-  shade.style.opacity = String(range(p, 0.18, 0.4) * 0.5 + range(p, 0.5, 0.62) * 0.5);
+  // 2. settle: darken for reading
+  hShade.style.opacity = String(smooth(range(p, 0.4, 0.56)));
 
-  // captions
-  cap1.style.opacity = String(range(p, 0.1, 0.16) * (1 - range(p, 0.3, 0.36)));
-  cap2.style.opacity = String(range(p, 0.36, 0.42) * (1 - range(p, 0.52, 0.58)));
-  cap1.style.transform = `translateY(${(1 - range(p, 0.1, 0.16)) * 12}px)`;
-  cap2.style.transform = `translateY(${(1 - range(p, 0.36, 0.42)) * 12}px)`;
-
-  // 3. the name: letters rise one by one, then EKAROOL, then text + buttons
-  letters.forEach((el, i) => {
-    const a = 0.54 + i * 0.012;
-    el.style.transform = `translateY(${(1 - ease(range(p, a, a + 0.06))) * 105}%)`;
+  // 3. headline lines rise, EKAROOL tightens, then text, buttons, facts
+  hLines.forEach((el, i) => { el.style.transform = `translateY(${(1 - ease(range(p, 0.5 + i * 0.04, 0.6 + i * 0.04))) * 110}%)`; });
+  const pl = ease(range(p, 0.6, 0.7));
+  hPlace.style.opacity = String(pl);
+  hPlace.style.letterSpacing = `${1.4 - pl * 0.9}em`;
+  hRise.forEach((el, i) => {
+    const a = i === 0 ? 0.48 : 0.62 + i * 0.035;
+    const t = ease(range(p, a, a + 0.08));
+    el.style.opacity = String(t);
+    el.style.transform = `translateY(${(1 - t) * 26}px)`;
   });
-  const pl = ease(range(p, 0.68, 0.78));
-  place.style.opacity = String(pl);
-  place.style.letterSpacing = place.style.paddingLeft = `${1.2 - pl * 0.75}em`;
-  const ld = ease(range(p, 0.76, 0.84)), bt = ease(range(p, 0.8, 0.88));
-  heroLead.style.opacity = String(ld); heroLead.style.transform = `translateY(${(1 - ld) * 24}px)`;
-  heroBtns.style.opacity = String(bt); heroBtns.style.transform = `translateY(${(1 - bt) * 24}px)`;
-  heroTitle.style.pointerEvents = bt > 0.6 ? 'auto' : 'none';
+
+  // 4. card rises with parallax inside, badge spins with scroll
+  const c = ease(range(p, 0.54, 0.7));
+  hCard.style.opacity = String(c);
+  hCard.style.transform = `translateY(${(1 - c) * 90 - range(p, 0.7, 1) * 40}px) rotate(${(1 - c) * 3}deg)`;
+  hCardImg.style.transform = `translateY(${-range(p, 0.5, 1) * 12}%)`;
+  const bd = ease(range(p, 0.64, 0.76));
+  hBadge.style.opacity = String(bd);
+  hBadge.style.transform = `scale(${0.6 + bd * 0.4})`;
+  hBadgeRing.style.transform = `rotate(${p * 540}deg)`;
+
+  hFinal.style.pointerEvents = p > 0.72 ? 'auto' : 'none';
   bar.style.width = p * 100 + '%';
 }
 

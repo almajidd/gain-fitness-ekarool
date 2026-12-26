@@ -30,15 +30,21 @@
     <div class="demo-banner" id="demoBanner">Demo mode: the server isn't running, so data is saved only in this browser. Start the site with <b>node server.js</b> so registrations from every phone reach this page.</div>
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
       <div><span class="eyebrow">Dashboard</span><h1 class="h-display" style="font-size:clamp(40px,9vw,64px);margin:6px 0 0">GYM <span class="hl">ADMIN</span></h1></div>
-      <div class="row-actions"><button class="btn btn-ghost btn-sm" id="refreshBtn" type="button">↻ Refresh</button><button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Log out</button></div>
+      <div class="row-actions"><button class="btn btn-ghost btn-sm" id="alertBtn" type="button" hidden>🔔 Turn on alerts</button><button class="btn btn-ghost btn-sm" id="refreshBtn" type="button">↻ Refresh</button><button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Log out</button></div>
     </div>
 
     <div class="kpis">
       <div class="kpi"><span>Total members</span><b id="kTotal">0</b></div>
-      <div class="kpi"><span>New</span><b id="kNew">0</b></div>
-      <div class="kpi"><span>This week</span><b id="kWeek">0</b></div>
+      <div class="kpi"><span>Expired</span><b id="kExpired" style="color:var(--danger)">0</b></div>
+      <div class="kpi"><span>Ending in 7 days</span><b id="kSoon">0</b></div>
       <div class="kpi"><span>Notifications</span><b id="kNotes">0</b></div>
     </div>
+
+    <section class="panel alerts" id="alerts" hidden>
+      <h3>⏰ Membership alerts</h3>
+      <p class="sub">These members' plans are over or ending within 7 days. Renew them after payment, or send a WhatsApp reminder.</p>
+      <div id="alertList"></div>
+    </section>
 
     <div class="admin-tabs">
       <button class="day-tab active" data-tab="regs" type="button">Registrations</button>
@@ -48,7 +54,7 @@
     <section class="panel" id="tab-regs">
       <div class="toolbar">
         <input id="search" type="search" placeholder="Search name, phone, address…">
-        <select id="filter"><option value="">All status</option><option value="new">New</option><option value="contacted">Contacted</option><option value="active">Active</option></select>
+        <select id="filter"><option value="">All status</option><option value="new">New</option><option value="contacted">Contacted</option><option value="active">Active</option><option value="m-over">Membership expired</option><option value="m-soon">Ending in 7 days</option></select>
         <button class="btn btn-primary btn-sm" id="csvBtn" type="button">Export CSV</button>
       </div>
       <div class="reg-list" id="regList"></div>
@@ -106,21 +112,91 @@ async function load() {
   regs = a.data || []; notes = b.data || []; render();
 }
 
+/* ---------- membership expiry ---------- */
+const DAY = 864e5;
+const fmtDate = (iso) => new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+function membership(r) {
+  if (!r.expiresAt) return null;
+  const left = Math.ceil((new Date(r.expiresAt) - Date.now()) / DAY);
+  const state = left <= 0 ? 'over' : left <= 7 ? 'soon' : 'ok';
+  const label = left < 0 ? `Expired ${-left} day${left === -1 ? '' : 's'} ago` : left === 0 ? 'Expires today'
+    : `${left} day${left === 1 ? '' : 's'} left`;
+  return { left, state, label };
+}
+const planLabel = (m) => m ? `${m} month${m == 1 ? '' : 's'}` : 'No plan';
+const waNumber = (p) => String(p).replace(/\D/g, '').replace(/^(\d{10})$/, '91$1');
+function waReminder(r) {
+  const m = membership(r);
+  const text = m && m.left <= 0
+    ? `Hi ${r.name}, your Gain Fitness membership ended on ${fmtDate(r.expiresAt)}. Please renew to continue training. 💪`
+    : `Hi ${r.name}, your Gain Fitness membership ends on ${fmtDate(r.expiresAt)}. Please renew to keep training without a break. 💪`;
+  return `https://wa.me/${waNumber(r.phone)}?text=${encodeURIComponent(text)}`;
+}
+const renewSelect = (r) => `<select data-renew="${esc(r.id)}" aria-label="Renew ${esc(r.name)}"><option value="">Renew…</option>${GF.PLANS.map((m) => `<option value="${m}">+ ${planLabel(m)}</option>`).join('')}</select>`;
+
+function renderAlerts() {
+  const due = regs.map((r) => ({ r, m: membership(r) })).filter((x) => x.m && x.m.state !== 'ok').sort((a, b) => a.m.left - b.m.left);
+  const over = due.filter((x) => x.m.state === 'over').length;
+  $('kExpired').textContent = over;
+  $('kSoon').textContent = due.length - over;
+  $('alerts').hidden = !due.length;
+  $('alertList').innerHTML = due.map(({ r, m }) => `
+    <div class="alert-row ${m.state}">
+      <div><b>${esc(r.name)} <span class="exp ${m.state}">${m.label}</span></b>
+        <small>${esc(r.phone)} · ${planLabel(r.months)} plan · ${m.left <= 0 ? 'ended' : 'ends'} ${fmtDate(r.expiresAt)}</small></div>
+      <div class="renew">
+        <a class="btn btn-ghost btn-sm" href="tel:${esc(r.phone)}">📞 Call</a>
+        <a class="btn btn-ghost btn-sm" href="${waReminder(r)}" target="_blank" rel="noopener">WhatsApp reminder</a>
+        ${renewSelect(r)}
+      </div>
+    </div>`).join('');
+  document.title = (due.length ? `(${due.length}) ` : '') + 'Admin — Gain Fitness Ekarool';
+  return { over, soon: due.length - over };
+}
+
+/* phone / desktop alert when the admin page is open */
+function browserAlert({ over, soon }) {
+  if (!('Notification' in window)) return;
+  $('alertBtn').hidden = Notification.permission !== 'default';
+  if (Notification.permission !== 'granted' || !(over + soon)) return;
+  const stamp = new Date().toDateString() + over + '-' + soon;
+  if (localStorage.getItem('gf_alerted') === stamp) return;      // once a day unless the numbers change
+  localStorage.setItem('gf_alerted', stamp);
+  const parts = [over && `${over} membership${over > 1 ? 's' : ''} expired`, soon && `${soon} ending this week`].filter(Boolean);
+  try { new Notification('Gain Fitness — membership alert', { body: parts.join(', '), icon: 'assets/icon-192.png' }); } catch {}
+}
+$('alertBtn').addEventListener('click', async () => {
+  const p = await Notification.requestPermission();
+  $('alertBtn').hidden = p !== 'default';
+  if (p === 'granted') { localStorage.removeItem('gf_alerted'); browserAlert(renderAlerts()); GF.toast('Alerts are on'); }
+});
+setInterval(() => { if (key) load().catch(() => {}); }, 30 * 60 * 1000);
+
+/* renew from the alert list, the member list or the detail window */
+document.addEventListener('change', async (e) => {
+  const id = e.target.dataset.renew; const months = +e.target.value;
+  if (!id || !months) return;
+  const r = regs.find((x) => x.id === id); if (!r) return;
+  if (!confirm(`Renew ${r.name} for ${planLabel(months)}?`)) { e.target.value = ''; return; }
+  const res = await call('PATCH', '/api/admin/registrations/' + id, { renewMonths: months, status: 'active' });
+  Object.assign(r, res.data); render(); closeModal();
+  GF.toast(`${r.name} renewed until ${fmtDate(r.expiresAt)}`);
+});
+
 function render() {
-  const week = Date.now() - 7 * 864e5;
   $('kTotal').textContent = regs.length;
-  $('kNew').textContent = regs.filter((r) => r.status === 'new').length;
-  $('kWeek').textContent = regs.filter((r) => new Date(r.createdAt) > week).length;
   $('kNotes').textContent = notes.length;
+  browserAlert(renderAlerts());
 
   const q = $('search').value.toLowerCase(), f = $('filter').value;
-  const list = regs.filter((r) => (!f || r.status === f) && [r.name, r.phone, r.address, r.guardianName].join(' ').toLowerCase().includes(q));
-  $('regList').innerHTML = list.length ? list.map((r) => `
+  const match = (r) => !f || (f.startsWith('m-') ? membership(r)?.state === f.slice(2) : r.status === f);
+  const list = regs.filter((r) => match(r) && [r.name, r.phone, r.address, r.guardianName].join(' ').toLowerCase().includes(q));
+  $('regList').innerHTML = list.length ? list.map((r) => { const m = membership(r); return `
     <div class="reg" data-id="${esc(r.id)}">
       <div class="ava">${esc((r.name || '?').trim().split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase())}</div>
-      <div><b>${esc(r.name)}</b><small>${esc(r.phone)} · ${esc(r.age)} yrs · ${GF.timeAgo(r.createdAt)}</small></div>
-      <span class="status ${esc(r.status)}">${esc(r.status)}</span>
-    </div>`).join('') : `<div class="empty">${regs.length ? 'No matches.' : 'No registrations yet. When a member submits the form, their full details appear here.'}</div>`;
+      <div><b>${esc(r.name)}</b><small>${esc(r.phone)} · ${planLabel(r.months)} · joined ${GF.timeAgo(r.createdAt)}</small></div>
+      <div class="right"><span class="status ${esc(r.status)}">${esc(r.status)}</span>${m ? `<span class="exp ${m.state}">${m.label}</span>` : ''}</div>
+    </div>`; }).join('') : `<div class="empty">${regs.length ? 'No matches.' : 'No registrations yet. When a member submits the form, their full details appear here.'}</div>`;
 
   $('noteList').innerHTML = notes.length ? notes.map((n) => `
     <div class="notice ${esc(n.type)}" style="display:flex;gap:12px;align-items:flex-start">
@@ -151,13 +227,16 @@ $('regList').addEventListener('click', (e) => {
       ${d('Phone', r.phone)}${d('Age', r.age + ' yrs')}
       ${d('Height', r.height + ' cm')}${d('Weight', r.weight + ' kg')}
       ${d('BMI', bmi(+r.height, +r.weight))}${d('Goal', r.goal)}
+      ${d('Membership plan', planLabel(r.months))}${d('Status', membership(r)?.label || '-')}
+      ${d('Started', r.startDate ? fmtDate(r.startDate) : '-')}${d('Ends', r.expiresAt ? fmtDate(r.expiresAt) : '-')}
       ${d('Address', r.address, true)}
       ${d('Guardian name', r.guardianName)}${d('Guardian number', r.guardianPhone)}
       ${d('Agreement', r.agreed ? 'Accepted ✓' : 'Not accepted')}${d('Registered', new Date(r.createdAt).toLocaleString('en-IN'))}
     </div>
     <div class="row-actions">
       <a class="btn btn-primary btn-sm" href="tel:${esc(r.phone)}">📞 Call</a>
-      <a class="btn btn-ghost btn-sm" href="https://wa.me/${esc(String(r.phone).replace(/\D/g, '').replace(/^(\d{10})$/, '91$1'))}" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-ghost btn-sm" href="${r.expiresAt ? waReminder(r) : 'https://wa.me/' + waNumber(r.phone)}" target="_blank" rel="noopener">WhatsApp</a>
+      <span class="renew">${renewSelect(r)}</span>
       <select class="btn btn-ghost btn-sm" data-status style="background:#0a0a0a">
         ${['new', 'contacted', 'active'].map((s) => `<option value="${s}" ${s === r.status ? 'selected' : ''}>Mark ${s}</option>`).join('')}
       </select>
@@ -193,7 +272,7 @@ $('noteList').addEventListener('click', async (e) => {
 
 /* CSV export */
 $('csvBtn').addEventListener('click', () => {
-  const cols = ['name', 'phone', 'address', 'age', 'height', 'weight', 'goal', 'guardianName', 'guardianPhone', 'status', 'createdAt'];
+  const cols = ['name', 'phone', 'address', 'age', 'height', 'weight', 'goal', 'months', 'startDate', 'expiresAt', 'guardianName', 'guardianPhone', 'status', 'createdAt'];
   const cell = (v) => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
   const csv = [cols.join(','), ...regs.map((r) => cols.map((c) => cell(r[c])).join(','))].join('\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));

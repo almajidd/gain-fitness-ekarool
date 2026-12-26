@@ -10,6 +10,20 @@ const GF = (() => {
     get: (k) => { try { return JSON.parse(localStorage.getItem(k)) || []; } catch { return []; } },
     set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
   };
+  /* Add whole months to a date; Jan 31 + 1 month = Feb 28/29, not March 3 */
+  function addMonths(date, months) {
+    const d = new Date(date); const day = d.getDate();
+    d.setDate(1); d.setMonth(d.getMonth() + months);
+    const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+    d.setDate(Math.min(day, last));
+    return d;
+  }
+  const PLANS = [1, 3, 6, 12];
+  function renew(item, months) {
+    const base = item.expiresAt && new Date(item.expiresAt) > new Date() ? item.expiresAt : new Date();
+    item.months = months; item.expiresAt = addMonths(base, months).toISOString(); item.renewedAt = new Date().toISOString();
+  }
+
   const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(16).slice(2));
 
   function localApi(method, path, body, key) {
@@ -17,14 +31,19 @@ const GF = (() => {
     if ((admin || path === '/api/admin/login') && key !== DEMO_PASSWORD) return { status: 401, data: { error: 'Wrong password' } };
     const id = path.split('/')[4];
     if (method === 'POST' && path === '/api/register') {
-      const list = ls.get(LS_REG); const e = { id: uid(), ...body, createdAt: new Date().toISOString(), status: 'new' };
+      const now = new Date(); const months = PLANS.includes(+body.months) ? +body.months : 1;
+      const list = ls.get(LS_REG);
+      const e = { id: uid(), ...body, months, createdAt: now.toISOString(), startDate: now.toISOString(), expiresAt: addMonths(now, months).toISOString(), status: 'new' };
       list.unshift(e); ls.set(LS_REG, list); return { status: 201, data: { ok: true, id: e.id } };
     }
     if (method === 'GET' && path === '/api/notifications') return { status: 200, data: ls.get(LS_NOTE).slice(0, 20) };
     if (path === '/api/admin/login') return { status: 200, data: { ok: true } };
     if (method === 'GET' && path === '/api/admin/registrations') return { status: 200, data: ls.get(LS_REG) };
     if (method === 'PATCH' && path.startsWith('/api/admin/registrations/')) {
-      const list = ls.get(LS_REG); const it = list.find((x) => x.id === id); if (it) it.status = body.status; ls.set(LS_REG, list);
+      const list = ls.get(LS_REG); const it = list.find((x) => x.id === id);
+      if (it && body.status) it.status = body.status;
+      if (it && PLANS.includes(+body.renewMonths)) renew(it, +body.renewMonths);
+      ls.set(LS_REG, list);
       return { status: 200, data: it };
     }
     if (method === 'DELETE' && path.startsWith('/api/admin/registrations/')) { ls.set(LS_REG, ls.get(LS_REG).filter((x) => x.id !== id)); return { status: 200, data: { ok: true } }; }
@@ -181,5 +200,5 @@ const GF = (() => {
     const y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
   }
 
-  return { api, esc, timeAgo, toast, init, initReveal, get demoMode() { return demoMode; } };
+  return { api, esc, timeAgo, toast, init, initReveal, addMonths, PLANS, get demoMode() { return demoMode; } };
 })();

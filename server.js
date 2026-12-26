@@ -60,6 +60,16 @@ function isAdmin(req) {
   return given.length === real.length && crypto.timingSafeEqual(given, real);
 }
 
+const PLANS = [1, 3, 6, 12];
+// Add whole months; Jan 31 + 1 month = end of Feb, not March 3
+function addMonths(date, months) {
+  const d = new Date(date); const day = d.getDate();
+  d.setDate(1); d.setMonth(d.getMonth() + months);
+  const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+  d.setDate(Math.min(day, last));
+  return d;
+}
+
 const clean = (v, max = 200) => String(v ?? '').trim().slice(0, max);
 
 function validateRegistration(b) {
@@ -67,8 +77,9 @@ function validateRegistration(b) {
     name: clean(b.name, 80), phone: clean(b.phone, 20), address: clean(b.address, 300),
     age: clean(b.age, 3), height: clean(b.height, 5), weight: clean(b.weight, 5),
     guardianName: clean(b.guardianName, 80), guardianPhone: clean(b.guardianPhone, 20),
-    goal: clean(b.goal, 40), plan: clean(b.plan, 40), agreed: b.agreed === true,
+    goal: clean(b.goal, 40), months: Number(b.months), agreed: b.agreed === true,
   };
+  if (!PLANS.includes(r.months)) return 'Please choose a membership plan.';
   const phoneOk = (p) => /^[+]?[0-9\s-]{10,15}$/.test(p);
   if (r.name.length < 2) return 'Please enter your full name.';
   if (!phoneOk(r.phone)) return 'Please enter a valid phone number.';
@@ -90,7 +101,9 @@ async function api(req, res, url) {
       const r = validateRegistration(await readBody(req));
       if (typeof r === 'string') return send(res, 400, { error: r });
       const list = readJSON(REG_FILE);
-      const entry = { id: crypto.randomUUID(), ...r, createdAt: new Date().toISOString(), status: 'new' };
+      const now = new Date();
+      const entry = { id: crypto.randomUUID(), ...r, createdAt: now.toISOString(), startDate: now.toISOString(),
+        expiresAt: addMonths(now, r.months).toISOString(), status: 'new' };
       list.unshift(entry); writeJSON(REG_FILE, list);
       return send(res, 201, { ok: true, id: entry.id });
     }
@@ -109,6 +122,13 @@ async function api(req, res, url) {
         const item = list.find((x) => x.id === id);
         if (!item) return send(res, 404, { error: 'Not found' });
         item.status = ['new', 'contacted', 'active'].includes(b.status) ? b.status : item.status;
+        if (PLANS.includes(Number(b.renewMonths))) {
+          // renewing early adds time on top of the current end date; renewing late starts from today
+          const base = item.expiresAt && new Date(item.expiresAt) > new Date() ? item.expiresAt : new Date();
+          item.months = Number(b.renewMonths);
+          item.expiresAt = addMonths(base, item.months).toISOString();
+          item.renewedAt = new Date().toISOString();
+        }
         writeJSON(REG_FILE, list); return send(res, 200, item);
       }
       if (req.method === 'DELETE' && url.pathname.startsWith('/api/admin/registrations/')) {

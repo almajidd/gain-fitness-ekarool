@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Gain Fitness Ekarool — Train. Gain. Repeat.</title>
   <meta name="description" content="Gain Fitness, Ekarool — strength training, expert coaches and science-based workout plans. Register today.">
-  <meta name="theme-color" content="#121212">
+  <meta name="theme-color" content="#0e0f13">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="assets/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -19,29 +19,39 @@
 </head>
 <body>
 
-<!-- ================= 1. HERO — classic full-screen with gentle parallax ================= -->
+<!-- ================= 1. HERO — walk into the gym (cinematic scroll) ================= -->
 <section class="hero" id="top">
-  <div class="hero-media" aria-hidden="true">
-    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=70" alt="" fetchpriority="high"
-         onerror="this.style.display='none'">
-  </div>
-  <div class="hero-overlay" aria-hidden="true"></div>
-  <div class="container hero-inner">
-    <img class="hero-badge" src="assets/logo.jpg" alt="Gain Fitness logo">
-    <span class="eyebrow">Ekarool's Strength Home</span>
-    <h1 class="h-display"><span>GAIN</span> <span class="hl">FITNESS</span></h1>
-    <p class="lead">Real iron, real coaches, real results. A friendly, no-nonsense gym in the heart of Ekarool where every rep is guided and every member is family.</p>
-    <div class="hero-buttons">
-      <a href="#register" class="btn btn-primary">Register Now →</a>
-      <a href="#gallery" class="btn btn-ghost">View Our Gym</a>
+  <div class="hero-stage">
+    <div class="scene scene-out" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1800&q=70" alt="" fetchpriority="high">
     </div>
-    <ul class="hero-facts">
-      <li><b>Mon – Sat</b><span>Training days</span></li>
-      <li><b>2</b><span>Personal trainers</span></li>
-      <li><b>1 – 12</b><span>Month plans</span></li>
-    </ul>
+    <div class="scene scene-in" aria-hidden="true">
+      <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1800&q=70" alt="">
+    </div>
+    <div class="hero-shade" aria-hidden="true"></div>
+
+    <div class="intro">
+      <span class="eyebrow">Welcome to Ekarool's strength home</span>
+      <p>Scroll to step inside</p>
+    </div>
+    <div class="caption" aria-hidden="true"><span class="c1">01 — A clean, well-kept gym</span><span class="c2">02 — Where the work happens</span></div>
+
+    <div class="hero-title">
+      <h1 class="big" aria-label="Gain Fitness">
+        <span class="word">GAIN</span>
+        <span class="word hl">FITNESS</span>
+      </h1>
+      <div class="place">EKAROOL</div>
+      <p class="lead">Real iron, real coaches, real results. Train with people who know your name.</p>
+      <div class="hero-buttons">
+        <a href="#register" class="btn btn-primary">Register Now →</a>
+        <a href="#gallery" class="btn btn-ghost">View Our Gym</a>
+      </div>
+    </div>
+
+    <div class="scroll-cue" aria-hidden="true"><i></i>Scroll</div>
+    <div class="hero-progress" aria-hidden="true"></div>
   </div>
-  <a class="scroll-cue" href="#about" aria-label="Scroll to About"><i></i>Scroll</a>
 </section>
 
 <!-- ================= 2. ABOUT ================= -->
@@ -71,42 +81,48 @@
   </div>
 </section>
 
-<!-- ================= 3. TEAM ================= -->
-<section class="section" id="team" style="background:var(--bg-2)">
-  <div class="container">
-    <span class="eyebrow reveal">Our Team</span>
-    <h2 class="h-display reveal d1">THE PEOPLE BEHIND <span class="hl">YOUR GAINS</span></h2>
-    <p class="lead reveal d2">Certified guidance, honest feedback and daily motivation. Have a doubt about any exercise? Just ask your coach.</p>
-    <div class="team-grid">
-      <article class="member owner reveal reveal-zoom" data-initial="O">
-        <div class="avatar">O</div>
+<!-- ================= 3. TEAM — scroll through the cards ================= -->
+<section class="team" id="team">
+  <div class="team-stage">
+    <div class="team-head container">
+      <span class="eyebrow">Our Team</span>
+      <h2 class="h-display">MEET THE <span class="hl">TEAM</span></h2>
+    </div>
+    <div class="stack">
+      <article class="tcard owner" data-initial="O">
+        <span class="num">01 / 04</span>
+        <div class="face">O</div>
         <div class="role">Owner &amp; Founder</div>
         <h3>Owner Name</h3>
-        <p>The vision behind Gain Fitness — bringing a world-class training space to Ekarool.</p>
+        <p>The vision behind Gain Fitness — bringing a clean, well-equipped training space to Ekarool.</p>
         <div class="chips"><span class="chip">Founder</span><span class="chip">Vision</span></div>
       </article>
-      <article class="member reveal reveal-zoom d1" data-initial="S">
-        <div class="avatar">SH</div>
+      <article class="tcard" data-initial="S">
+        <span class="num">02 / 04</span>
+        <div class="face">SH</div>
         <div class="role">Gym Manager</div>
         <h3>Shabir</h3>
-        <p>Your go-to for memberships, timings and anything you need at the gym.</p>
+        <p>Your go-to person for memberships, renewals, timings and anything you need at the gym.</p>
         <div class="chips"><span class="chip">Memberships</span><span class="chip">Support</span></div>
       </article>
-      <article class="member reveal reveal-zoom d2" data-initial="S">
-        <div class="avatar">SK</div>
+      <article class="tcard" data-initial="S">
+        <span class="num">03 / 04</span>
+        <div class="face">SK</div>
         <div class="role">Trainer</div>
         <h3>Sai Karthik</h3>
-        <p>Strength and muscle-building coach. Focused on perfect form and steady progressive overload.</p>
+        <p>Strength and muscle-building coach. Focused on perfect form and steady progress, week after week.</p>
         <div class="chips"><span class="chip">Strength</span><span class="chip">Muscle Gain</span><span class="chip">Form</span></div>
       </article>
-      <article class="member reveal reveal-zoom d3" data-initial="V">
-        <div class="avatar">VP</div>
+      <article class="tcard" data-initial="V">
+        <span class="num">04 / 04</span>
+        <div class="face">VP</div>
         <div class="role">Trainer</div>
         <h3>Vishnu Prasad</h3>
-        <p>Fat-loss and conditioning coach. Builds sustainable routines that fit real life.</p>
+        <p>Fat-loss and conditioning coach. Builds routines that fit real life and actually last.</p>
         <div class="chips"><span class="chip">Fat Loss</span><span class="chip">Conditioning</span><span class="chip">Mobility</span></div>
       </article>
     </div>
+    <div class="team-dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div>
   </div>
 </section>
 

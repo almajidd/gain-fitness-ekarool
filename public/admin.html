@@ -27,7 +27,7 @@
 
 <div id="adminView" hidden>
   <main class="admin-main container">
-    <div class="demo-banner" id="demoBanner">Demo mode: the server isn't running, so data is saved only in this browser. Start the site with <b>node server.js</b> so registrations from every phone reach this page.</div>
+    <div class="demo-banner" id="demoBanner">Not connected: registrations are only saved on the phone that filled the form, so they can't reach this page. Connect the Google Sheet (see README, "Connect the admin page") and every registration will show here.</div>
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
       <div><span class="eyebrow">Dashboard</span><h1 class="h-display" style="font-size:clamp(40px,9vw,64px);margin:6px 0 0">GYM <span class="hl">ADMIN</span></h1></div>
       <div class="row-actions"><button class="btn btn-ghost btn-sm" id="alertBtn" type="button" hidden>🔔 Turn on alerts</button><button class="btn btn-ghost btn-sm" id="refreshBtn" type="button">↻ Refresh</button><button class="btn btn-ghost btn-sm" id="logoutBtn" type="button">Log out</button></div>
@@ -79,6 +79,7 @@
 
 <div class="modal" id="modal"><div class="modal-card" id="modalCard"></div></div>
 
+<script src="js/config.js"></script>
 <script src="js/common.js"></script>
 <script>
 const KEY = 'gf_admin_key';

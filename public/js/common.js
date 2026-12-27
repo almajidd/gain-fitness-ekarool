@@ -55,7 +55,24 @@ const GF = (() => {
     return { status: 404, data: { error: 'Not found' } };
   }
 
+  const BACKEND = (window.GF_BACKEND_URL || '').trim();
+
+  /* Google Sheet backend: one POST per call. text/plain avoids a CORS preflight, which Apps Script can't answer. */
+  async function remoteApi(method, path, body, key) {
+    try {
+      const res = await fetch(BACKEND, {
+        method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ method, path, body: body || null, key: key || '' }),
+      });
+      const r = await res.json();
+      return { status: Number(r.status) || 500, data: r.data };
+    } catch {
+      return { status: 503, data: { error: 'Could not reach the gym database. Check your internet and try again.' } };
+    }
+  }
+
   async function api(method, path, body, key) {
+    if (BACKEND) return remoteApi(method, path, body, key);
     if (!demoMode) {
       try {
         const res = await fetch(path, {
